@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Chatzai3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #2f2f48;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #ffcc00;
+    }
+    .question {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .answers button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #444466;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .answers button:hover {
+      background: #5c5cff;
+    }
+    #nextBtn, #restartBtn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+    }
+    #result {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+    .discord {
+      margin-top: 25px;
+    }
+    .discord a {
+      text-decoration: none;
+      background: #5865F2;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .discord a:hover {
+      background: #4752c4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz sur Chatzai3 🎮</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+      <button id="nextBtn">Suivant</button>
+      <button id="restartBtn">Rejouer</button>
+      <div id="result"></div>
+    </div>
+    <div class="discord">
+      <a href="https://discord.gg/Vt7hGsJ7" target="_blank">💬 Rejoins mon Discord</a>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Quel type de vidéos fait Chatzai3 ?",
+        answers: ["Gaming", "Cuisine", "Voyage"],
+        correct: 0
+      },
+      {
+        question: "En quel mois est sortie sa première vidéo ?",
+        answers: ["Janvier 2025", "Mars 2025", "Juillet 2025"],
+        correct: 1
+      },
+      {
+        question: "Combien d’abonnés a Chatzai3 ?",
+        answers: ["Moins de 100", "Entre 500 et 1000", "Plus de 10 000"],
+        correct: 0
+      },
+      {
+        question: "Avec quoi filme-t-il ses vidéos ?",
+        answers: ["PC", "Caméra professionnelle", "Mobile"],
+        correct: 2
+      },
+      {
+        question: "Chatzai3 a-t-il déjà montré son visage ?",
+        answers: ["Oui", "Non"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const resultEl = document.getElementById("result");
+
+    function loadQuestion() {
+      let q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+      answersEl.innerHTML = "";
+      q.answers.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = ans;
+        btn.onclick = () => checkAnswer(i);
+        answersEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(i) {
+      if (i === questions[currentQuestion].correct) {
+        score++;
+      }
+      Array.from(answersEl.children).forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === questions[currentQuestion].correct) {
+          btn.style.background = "#28a745";
+        } else {
+          btn.style.background = "#dc3545";
+        }
+      });
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+        nextBtn.style.display = "none";
+      } else {
+        showResult();
+      }
+    };
+
+    function showResult() {
+      questionEl.textContent = "";
+      answersEl.innerHTML = "";
+      nextBtn.style.display = "none";
+      restartBtn.style.display = "block";
+      resultEl.textContent = `Ton score : ${score} / ${questions.length}`;
+    }
+
+    restartBtn.onclick = () => {
+      currentQuestion = 0;
+      score = 0;
+      resultEl.textContent = "";
+      restartBtn.style.display = "none";
+      loadQuestion();
+    };
+
+    loadQuestion();
+  </script>
+</body>
+</html>
